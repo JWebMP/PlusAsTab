@@ -1,5 +1,3 @@
-import com.jwebmp.plugins.plusastab.implementations.PlusAsTabInclusionModule;
-
 module com.jwebmp.plugins.plusastab {
     exports com.jwebmp.plugins.plusastab;
 
@@ -9,8 +7,9 @@ module com.jwebmp.plugins.plusastab {
 
     provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.plusastab.PlusAsTabPageConfigurator;
     provides com.guicedee.client.services.config.IGuiceScanModuleExclusions with com.jwebmp.plugins.plusastab.implementations.PlusAsTabExclusionsModule;
-    provides com.guicedee.client.services.config.IGuiceScanModuleInclusions with PlusAsTabInclusionModule;
 
     opens com.jwebmp.plugins.plusastab to tools.jackson.databind, com.jwebmp.core, com.google.guice, com.jwebmp.core.angular;
     opens com.jwebmp.plugins.plusastab.implementations to tools.jackson.databind, com.jwebmp.core, com.google.guice, com.jwebmp.core.angular;
+
+    provides com.guicedee.client.services.config.IGuiceScanJarExclusions with com.jwebmp.plugins.plusastab.implementations.PlusAsTabExclusionsModule;
 }
