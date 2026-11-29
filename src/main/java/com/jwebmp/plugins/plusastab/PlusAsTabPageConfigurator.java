@@ -10,9 +10,11 @@ import com.jwebmp.core.services.*;
 /**
  * @author GedMarc
  */
-@PluginInformation(pluginName = "Plus As Tab",
+@PluginInformation(
+        pluginName = "Plus As Tab",
         pluginUniqueName = "plus-as-tab",
-        pluginDescription = "Plus As Tab allows you to assign any key to mimic the same behaviour as pushing the 'tab' button. It will automatically trigger submit buttons",
+        pluginDescription =
+                "Plus As Tab allows you to assign any key to mimic the same behaviour as pushing the 'tab' button. It will automatically trigger submit buttons",
         pluginVersion = "0.2.2",
         pluginDependancyUniqueIDs = "",
         pluginCategories = "plus-as-tab",
@@ -28,33 +30,22 @@ import com.jwebmp.core.services.*;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "plus-as-tab",
         pluginModuleName = "com.jwebmp.plugins.plusastab",
-        pluginStatus = PluginStatus.Released
-
-)
+        pluginStatus = PluginStatus.Released)
 @NgScript("node_modules/jquery-emulatetab/src/emulateTab.joelpurra.js")
 @NgScript("plusastab/src/plusastab.joelpurra.js")
-
 @TsDependency(value = "jquery-emulatetab", version = "^0.2.9")
 @TsDependency(value = "plusastab", version = "^0.2.2")
-
-@NgBootConstructorBody("JoelPurra.PlusAsTab.setOptions({\n" +
-        "\t\tkey: 13\n" +
-        "\t});")
+@NgBootConstructorBody("JoelPurra.PlusAsTab.setOptions({\n" + "\t\tkey: 13\n" + "\t});")
 @NgBootGlobalField("declare var JoelPurra : any;")
-public class PlusAsTabPageConfigurator
-        implements IPageConfigurator<PlusAsTabPageConfigurator>
-{
+public class PlusAsTabPageConfigurator implements IPageConfigurator<PlusAsTabPageConfigurator> {
     /**
      * Skips the plus as tab option for the given field
      *
      * @param component
      */
     @SuppressWarnings("unused")
-    public static void setSkipComponent(IComponentHierarchyBase<?, ?> component)
-    {
-        component.cast()
-                 .asAttributeBase()
-                 .addAttribute("data-plus-as-tab", "false");
+    public static void setSkipComponent(IComponentHierarchyBase<?, ?> component) {
+        component.cast().asAttributeBase().addAttribute("data-plus-as-tab", "false");
     }
 
     /**
@@ -63,23 +54,18 @@ public class PlusAsTabPageConfigurator
      * @param component
      */
     @SuppressWarnings("unused")
-    public static void setOnComponent(IComponentHierarchyBase<?, ?> component)
-    {
-        component.cast()
-                 .asAttributeBase()
-                 .addAttribute("data-plus-as-tab", "true");
+    public static void setOnComponent(IComponentHierarchyBase<?, ?> component) {
+        component.cast().asAttributeBase().addAttribute("data-plus-as-tab", "true");
     }
 
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         setOnComponent(page.getBody());
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }
