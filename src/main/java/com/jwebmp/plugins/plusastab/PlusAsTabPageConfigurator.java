@@ -31,7 +31,7 @@ import com.jwebmp.core.services.*;
         pluginArtifactId = "plus-as-tab",
         pluginModuleName = "com.jwebmp.plugins.plusastab",
         pluginStatus = PluginStatus.Released)
-@NgScript("node_modules/jquery-emulatetab/src/emulateTab.joelpurra.js")
+@NgScript("node_modules/jquery-emulatetab/src/emulatetab.joelpurra.js")
 @NgScript("plusastab/src/plusastab.joelpurra.js")
 @TsDependency(value = "jquery-emulatetab", version = "^0.2.9")
 @TsDependency(value = "plusastab", version = "^0.2.2")
