@@ -2,6 +2,7 @@ module com.jwebmp.plugins.plusastab {
     exports com.jwebmp.plugins.plusastab;
 
     requires transitive com.jwebmp.core.base.angular.client;
+    requires transitive com.jwebmp.plugins.jquery;
     requires com.jwebmp.client;
     requires com.jwebmp.core;
 

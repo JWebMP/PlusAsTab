@@ -18,7 +18,7 @@
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
     <name>Plus As Tab Plugin</name>
-    <description>The JWebMP implementation for Plus As Tab Plugin</description>
+    <description>JWebMP wrapper for the PlusAsTab jQuery plugin (npm plusastab 0.2.2 and jquery-emulatetab 0.2.9, BSD-3-Clause): lets the enter key (or any key) act as tab in forms, with PlusAsTabFeature, the page configurator and per-field opt-in or opt-out</description>
     <url>https://github.com/JWebMP/PlusAsTab</url>
     <issueManagement>
         <system>Github</system>
@@ -32,6 +32,10 @@
         <dependency>
             <groupId>com.jwebmp.plugins</groupId>
             <artifactId>typescript-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>jquery</artifactId>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

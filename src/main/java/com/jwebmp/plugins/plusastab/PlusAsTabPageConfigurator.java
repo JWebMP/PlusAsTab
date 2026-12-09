@@ -8,6 +8,9 @@ import com.jwebmp.core.plugins.*;
 import com.jwebmp.core.services.*;
 
 /**
+ * Page configurator for Plus As Tab: loads the {@code jquery-emulatetab} and {@code plusastab} scripts from npm (after
+ * jQuery, which both need), sets the enter key as the tab key at boot and marks the page body as using it.
+ *
  * @author GedMarc
  */
 @PluginInformation(
@@ -16,7 +19,7 @@ import com.jwebmp.core.services.*;
         pluginDescription =
                 "Plus As Tab allows you to assign any key to mimic the same behaviour as pushing the 'tab' button. It will automatically trigger submit buttons",
         pluginVersion = "0.2.2",
-        pluginDependancyUniqueIDs = "",
+        pluginDependancyUniqueIDs = "jwebmp-jquery",
         pluginCategories = "plus-as-tab",
         pluginSubtitle = "Make web and mobile pages 'enter'-friendly",
         pluginGitUrl = "https://github.com/JWebMP/PlusAsTab",
@@ -31,17 +34,18 @@ import com.jwebmp.core.services.*;
         pluginArtifactId = "plus-as-tab",
         pluginModuleName = "com.jwebmp.plugins.plusastab",
         pluginStatus = PluginStatus.Released)
-@NgScript("node_modules/jquery-emulatetab/src/emulatetab.joelpurra.js")
-@NgScript("plusastab/src/plusastab.joelpurra.js")
+@NgScript(value = "node_modules/jquery-emulatetab/src/emulatetab.joelpurra.js", sortOrder = 110)
+@NgScript(value = "node_modules/plusastab/src/plusastab.joelpurra.js", sortOrder = 120)
 @TsDependency(value = "jquery-emulatetab", version = "^0.2.9")
 @TsDependency(value = "plusastab", version = "^0.2.2")
 @NgBootConstructorBody("JoelPurra.PlusAsTab.setOptions({\n" + "\t\tkey: 13\n" + "\t});")
 @NgBootGlobalField("declare var JoelPurra : any;")
 public class PlusAsTabPageConfigurator implements IPageConfigurator<PlusAsTabPageConfigurator> {
     /**
-     * Skips the plus as tab option for the given field
+     * Skips the plus as tab option for the given field ({@code data-plus-as-tab="false"}).
      *
      * @param component
+     * 		the component to exclude
      */
     @SuppressWarnings("unused")
     public static void setSkipComponent(IComponentHierarchyBase<?, ?> component) {
@@ -49,21 +53,33 @@ public class PlusAsTabPageConfigurator implements IPageConfigurator<PlusAsTabPag
     }
 
     /**
-     * Skips the plus as tab option for the given field
+     * Enables the plus as tab option for the given component ({@code data-plus-as-tab="true"}).
      *
      * @param component
+     * 		the component to enable
      */
     @SuppressWarnings("unused")
     public static void setOnComponent(IComponentHierarchyBase<?, ?> component) {
         component.cast().asAttributeBase().addAttribute("data-plus-as-tab", "true");
     }
 
+    /**
+     * Marks the page body so every field inside it uses plus as tab.
+     *
+     * @param page the page being configured
+     * @return the same page
+     */
     @Override
     public IPage<?> configure(IPage<?> page) {
         setOnComponent(page.getBody());
         return page;
     }
 
+    /**
+     * Always enabled.
+     *
+     * @return true
+     */
     @Override
     public boolean enabled() {
         return true;
