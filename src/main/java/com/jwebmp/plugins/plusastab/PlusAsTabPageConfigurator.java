@@ -17,7 +17,7 @@ import com.jwebmp.core.services.*;
         pluginName = "Plus As Tab",
         pluginUniqueName = "plus-as-tab",
         pluginDescription =
-                "Plus As Tab allows you to assign any key to mimic the same behaviour as pushing the 'tab' button. It will automatically trigger submit buttons",
+                "Plus As Tab allows you to assign any key to mimic the same behaviour as pushing the 'tab' button. The key moves focus to the next enabled field, including buttons, and wraps around after the last control; it does not click buttons or submit forms",
         pluginVersion = "0.2.2",
         pluginDependancyUniqueIDs = "jwebmp-jquery",
         pluginCategories = "plus-as-tab",
